@@ -84,6 +84,10 @@ export function resolveCorsOriginOptions(rawOrigin = process.env.CORS_ORIGIN || 
       .filter(Boolean)
   );
 
+  origins.add("https://toji.studio");
+  origins.add("http://www.toji.studio");
+  origins.add("http://toji.studio");
+
   for (const origin of [...origins]) addLoopbackAlias(origins, origin);
   addServerLoopbackOrigins(origins, port);
 
@@ -103,7 +107,11 @@ export function createApp() {
     crossOriginResourcePolicy: false,
     contentSecurityPolicy: {
       directives: {
-        "script-src": ["'self'", "https://cdn.jsdelivr.net"]
+        "script-src": [
+          "'self'", 
+          "https://cdn.jsdelivr.net",
+          "https://static.cloudflareinsights.com"
+        ]
       }
     }
   }));
